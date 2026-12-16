@@ -5,15 +5,44 @@
 <h1 align="center">Just Decode Moves</h1>
 
 <p align="center"><strong>Un formato de archivo sin pérdida para las partidas de <a href="https://github.com/jhd3197/Torre">Torre</a>.</strong></p>
-<p align="center"><a href="../README.md">English</a> · <a href="../BENCHMARKS.md">Pruebas de compresión</a> · <a href="TORRE.md">Integración con Torre</a> · <a href="../FORMAT.md">Especificación</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="#jdm-frente-a-pgn-y-otros-formatos">Comparar formatos</a> · <a href="TORRE.md">Integración con Torre</a> · <a href="../FORMAT.md">Especificación</a></p>
 
 Si quieres repasar una partida de tu colección, ¿por qué descomprimirlas todas? JDM nació para guardar la biblioteca de partidas de maestros de [Torre](https://torre.sh) y abrir una planilla por su nombre de archivo y número de partida. También puedes usarlo por separado con tus propios PGN.
 
-Con **109.145 partidas** repartidas en 46 archivos, el modo de máxima compresión redujo 76,00 MB de PGN a **3,64 MB**. El archivo indexado ocupó **4,19 MB**. Ambos recuperaron los 46 originales byte por byte, incluidos los comentarios, los tiempos del reloj, las variantes y los saltos de línea.
-
 <a href="../BENCHMARKS.md"><img src="images/size.svg" width="100%" alt="PGN 76,00 MB, gzip 23,48 MB, Zstandard 16,41 MB, XZ 15,70 MB, JDM indexado 4,19 MB y JDM de máxima compresión 3,64 MB." /></a>
 
-El lector indexado tardó 86,12 ms en la primera consulta. Con el lector abierto, la mediana de 500 consultas locales fue de 6,2 ms. En la prueba de una sola partida ganó gzip. [Consulta los datos completos](../BENCHMARKS.md).
+## JDM frente a PGN y otros formatos
+
+**109.145 partidas en 46 archivos, recuperadas byte por byte.** Con 0,55 MB más que el modo de máxima compresión, el archivo indexado permite abrir cualquier partida por nombre de archivo y número.
+
+| Formato | Tamaño | Ahorro frente a PGN | Acceso a una partida |
+|---|---:|---:|---|
+| PGN original | 76,00 MB | — | Buscar en el texto |
+| gzip 6 | 23,48 MB | 69,1 % | Descomprimir y buscar |
+| Zstandard 19 | 16,41 MB | 78,4 % | Descomprimir y buscar |
+| XZ 6 | 15,70 MB | 79,3 % | Descomprimir y buscar |
+| JDM compacto | 3,78 MB | 95,0 % | Extraer los archivos y buscar |
+| **JDM denso** | **3,64 MB** | **95,2 %** | Extraer los archivos y buscar |
+| **JDM indexado** | **4,19 MB** | **94,5 %** | **Acceso directo por consola o navegador** |
+
+La primera consulta tardó 86,12 ms. Con el lector abierto, la mediana de 500 consultas locales fue de **6,2 ms**. Los compresores de uso general recibieron los PGN concatenados en un solo flujo sin índice de partidas. Las cifras de JDM incluyen nombres de archivo, formato, modelo y sumas de verificación.
+
+<details>
+<summary><strong>¿Qué pasa con menos partidas, relojes o variantes?</strong></summary>
+
+| Muestra | PGN original | gzip 6 | XZ 6 | JDM denso |
+|---|---:|---:|---:|---:|
+| 98.597 líneas principales distintas | 68,50 MB | 21,23 MB | 14,43 MB | **3,60 MB** |
+| 100 partidas de Lichess | 75.957 B | 21.907 B | 18.640 B | **11.312 B** |
+| Las mismas 100 con tiempos simulados | 222.345 B | 49.747 B | 38.432 B | **27.960 B** |
+| Las mismas 100 con variantes añadidas | 101.013 B | 25.530 B | 21.000 B | **13.160 B** |
+| Una partida de Lichess | 527 B | **364 B** | 432 B | 488 B |
+
+Al conservar solo la primera planilla completa de cada línea principal, JDM denso aún ocupó un **75,1 %** menos que XZ. Los relojes y las variantes son ejemplos controlados. Para una sola partida, JDM usó su opción de respaldo con XZ y gzip produjo el archivo más pequeño.
+
+</details>
+
+[Consulta las pruebas completas](../BENCHMARKS.md) · [Descarga el archivo ficticio del club](https://github.com/jhd3197/JDM/releases/download/v1.0.0/chess-club.jdm)
 
 ## Primeros pasos
 

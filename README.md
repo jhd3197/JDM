@@ -17,18 +17,47 @@ Keep a whole PGN library in one file. Open a single game when you need it.</p>
 <p align="center">
   <strong><a href="#quick-start">Quick start</a></strong> ·
   <a href="#jdm-in-torre">JDM in Torre</a> ·
-  <a href="BENCHMARKS.md">Benchmarks</a> ·
+  <a href="#jdm-vs-pgn-and-general-compression">Compare formats</a> ·
   <a href="FORMAT.md">File format</a> ·
   <a href="docs/README.es.md">Español</a>
 </p>
 
 [Torre](https://torre.sh) is a chess study app. When you want to replay one of its 109,145 master games, you shouldn't have to unpack the entire library. We built JDM to open that one scoresheet and preserve every comment, clock reading and line break in the collection.
 
-JDM gives you two ways to store those games. **Dense** packed 76.00 MB of PGN into **3.64 MB**. **Indexed** used **4.19 MB** and returned a game in **6.2 ms** at the median across 500 local lookups with an open reader. Both restored every file byte for byte. You can use JDM on its own with any PGN collection.
-
 <a href="BENCHMARKS.md"><img src="docs/images/size.svg" width="100%" alt="109,145 game records. PGN 76.00 MB, gzip 23.48 MB, Zstandard 16.41 MB, XZ 15.70 MB, indexed JDM 4.19 MB and dense JDM 3.64 MB." /></a>
 
-<sub>One local collection, with duplicates preserved. After keeping just the first record of each distinct main line, dense JDM still used 75.1% less space than XZ. Gzip won the one-game test. [See inputs, checksums and timings](BENCHMARKS.md).</sub>
+## JDM vs. PGN and general compression
+
+**109,145 game records. 46 files. Every byte restored.** Dense JDM used 3.64 MB for the full collection. With 0.55 MB more, the indexed archive let us open any game by filename and number.
+
+| Format | Size | Saved vs. PGN | Getting one game |
+|---|---:|---:|---|
+| Original PGN | 76.00 MB | — | Search the text |
+| gzip 6 | 23.48 MB | 69.1% | Decode and scan |
+| Zstandard 19 | 16.41 MB | 78.4% | Decode and scan |
+| XZ 6 | 15.70 MB | 79.3% | Decode and scan |
+| JDM compact | 3.78 MB | 95.0% | Unpack and search |
+| **JDM dense** | **3.64 MB** | **95.2%** | Unpack and search |
+| **JDM indexed** | **4.19 MB** | **94.5%** | **Direct lookup in the CLI or browser** |
+
+The indexed reader returned a game in **6.2 ms** at the median over 500 local queries. The first lookup took 86.12 ms including startup. Each general compressor received one stream of concatenated PGNs without a game index. JDM sizes include filenames, layout, model and checksums.
+
+<details>
+<summary><strong>What happens with fewer games, clocks or annotations?</strong></summary>
+
+| Sample | Raw PGN | gzip 6 | XZ 6 | JDM dense mode |
+|---|---:|---:|---:|---:|
+| 98,597 distinct main lines | 68.50 MB | 21.23 MB | 14.43 MB | **3.60 MB** |
+| 100 Lichess games | 75,957 B | 21,907 B | 18,640 B | **11,312 B** |
+| Same 100 with simulated clocks | 222,345 B | 49,747 B | 38,432 B | **27,960 B** |
+| Same 100 with added variations | 101,013 B | 25,530 B | 21,000 B | **13,160 B** |
+| One Lichess game | 527 B | **364 B** | 432 B | 488 B |
+
+With just the first complete scoresheet for each distinct main line, dense JDM still saved **75.1%** over XZ. The clocks and variations are controlled examples. For the single game, JDM chose its XZ fallback and gzip was smallest.
+
+</details>
+
+[Reproduce these comparisons](BENCHMARKS.md) · [Download the fictional club archive](https://github.com/jhd3197/JDM/releases/download/v1.0.0/chess-club.jdm)
 
 ## Quick start
 
