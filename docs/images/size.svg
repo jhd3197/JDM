@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="415" viewBox="0 0 1000 415" role="img" aria-labelledby="title desc">
+  <title id="title">Archive size for 109,145 master game records</title>
+  <desc id="desc">PGN 76.00 MB. gzip 23.48. Zstandard 16.41. XZ 15.70. Indexed JDM 4.19. Dense JDM 3.64 MB. All restored to the original bytes.</desc>
+  <rect width="1000" height="415" rx="24" fill="#082c23"/>
+  <g font-family="Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="42" y="55" fill="#fff5db" font-size="31" font-weight="700">109,145 games in 46 PGN files</text>
+    <g fill="#b8e6ca" font-size="19" font-weight="500">
+      <path d="M719 47l7 7 14-16" stroke="#72e8b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="752" y="53">All 46 files verified</text>
+    </g>
+    <path d="M42 80H958" stroke="#3a6153"/>
+    <g transform="translate(0 117)">
+      <text x="42" y="7" font-size="22" font-weight="500" fill="#ebf4e9">PGN</text>
+      <rect x="212" y="-9" width="568" height="18" rx="4" fill="#183e33"/>
+      <rect x="212" y="-9" width="568.00" height="18" rx="4" fill="#b3d5be"/>
+      <text x="956" y="7" text-anchor="end" font-family="Consolas,monospace" font-size="23" font-weight="400" fill="#ebf4e9">76.00 MB</text>
+    </g>
+    <g transform="translate(0 164)">
+      <text x="42" y="7" font-size="22" font-weight="500" fill="#ebf4e9">gzip 6</text>
+      <rect x="212" y="-9" width="568" height="18" rx="4" fill="#183e33"/>
+      <rect x="212" y="-9" width="175.49" height="18" rx="4" fill="#77a08e"/>
+      <text x="956" y="7" text-anchor="end" font-family="Consolas,monospace" font-size="23" font-weight="400" fill="#ebf4e9">23.48 MB</text>
+    </g>
+    <g transform="translate(0 211)">
+      <text x="42" y="7" font-size="22" font-weight="500" fill="#ebf4e9">Zstd 19</text>
+      <rect x="212" y="-9" width="568" height="18" rx="4" fill="#183e33"/>
+      <rect x="212" y="-9" width="122.64" height="18" rx="4" fill="#77a08e"/>
+      <text x="956" y="7" text-anchor="end" font-family="Consolas,monospace" font-size="23" font-weight="400" fill="#ebf4e9">16.41 MB</text>
+    </g>
+    <g transform="translate(0 258)">
+      <text x="42" y="7" font-size="22" font-weight="500" fill="#ebf4e9">XZ 6</text>
+      <rect x="212" y="-9" width="568" height="18" rx="4" fill="#183e33"/>
+      <rect x="212" y="-9" width="117.37" height="18" rx="4" fill="#77a08e"/>
+      <text x="956" y="7" text-anchor="end" font-family="Consolas,monospace" font-size="23" font-weight="400" fill="#ebf4e9">15.70 MB</text>
+    </g>
+    <g transform="translate(0 305)">
+      <text x="42" y="7" font-size="22" font-weight="700" fill="#ebf4e9">JDM indexed</text>
+      <rect x="212" y="-9" width="568" height="18" rx="4" fill="#183e33"/>
+      <rect x="212" y="-9" width="31.29" height="18" rx="4" fill="#56ddb1"/>
+      <text x="956" y="7" text-anchor="end" font-family="Consolas,monospace" font-size="23" font-weight="400" fill="#ebf4e9">4.19 MB</text>
+    </g>
+    <g transform="translate(0 352)">
+      <text x="42" y="7" font-size="22" font-weight="700" fill="#ffcf6f">JDM dense</text>
+      <rect x="212" y="-9" width="568" height="18" rx="4" fill="#183e33"/>
+      <rect x="212" y="-9" width="27.17" height="18" rx="4" fill="#ffcf6f"/>
+      <text x="956" y="7" text-anchor="end" font-family="Consolas,monospace" font-size="23" font-weight="700" fill="#ffcf6f">3.64 MB</text>
+    </g>
+    <text x="42" y="396" fill="#b1ccbd" font-size="16">Each bar starts at zero. One MB is 1,000,000 bytes.</text>
+  </g>
+</svg>

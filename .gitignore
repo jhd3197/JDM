@@ -1,0 +1,15 @@
+/target/
+__pycache__/
+*.py[cod]
+*.pgn
+*.jdm
+*.jde
+*.jsonl
+*.zip
+.local/
+.env
+.venv/
+review-lines/
+.ruff_cache/
+.pytest_cache/
+.DS_Store

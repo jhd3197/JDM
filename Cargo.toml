@@ -1,0 +1,15 @@
+[package]
+name = "jdm"
+description = "Just Decode Moves, a lossless chess archive codec"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-only"
+repository = "https://github.com/jhd3197/JDM"
+publish = false
+
+[dependencies]
+shakmaty = "=0.27.3"
+anyhow = "1"
+rayon = "1.10"
+crc32fast = "1.4"

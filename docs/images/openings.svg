@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 376" width="1000" height="376" role="img" aria-labelledby="title desc">
+  <title id="title">Three openings from one shared position</title>
+  <desc id="desc">After e4 e5 Nf3 Nc6, White can play Bb5, Bc4 or d4. Within the same block JDM can reuse the first four half-moves for all three lines.</desc>
+  <defs>
+    <pattern id="board" patternUnits="userSpaceOnUse" width="76" height="76">
+      <rect width="76" height="76" fill="#eadfc2"/>
+      <path fill="#6c987e" d="M38 0h38v38H38z M0 38h38v38H0z"/>
+    </pattern>
+    <marker id="head" markerWidth="3.5" markerHeight="3.5" refX="2.9" refY="1.75" orient="auto"><path fill="#f6b12e" d="M0 0L3.5 1.75 0 3.5Z"/></marker>
+    <style>
+      .white{fill:#fffbee;stroke:#16382c}
+      .black{fill:#123429;stroke:#082219}
+      .turn{opacity:0}
+      .a{opacity:1}
+      @media (prefers-reduced-motion:no-preference){
+        .turn{animation:light 12s linear infinite}
+        .b{animation-delay:-8s}.c{animation-delay:-4s}
+      }
+      @keyframes light{0%,30%{opacity:1}33.33%,97%{opacity:0}100%{opacity:1}}
+    </style>
+    <g id="p"><path d="M9 31v-2q0-3 4-4l3-7a6 6 0 1 1 6 0l3 7q4 1 4 4v2Z"/></g>
+    <g id="r"><path d="M8 31v-4l4-3v-9L8 12V6h5v4h4V6h4v4h4V6h5v6l-4 3v9l4 3v4Z"/><path d="M12 15h14M12 24h14"/></g>
+    <g id="n"><path d="M7 31v-4c1-4 10-5 11-12l-8 5-4-3 7-10 6 1-1-5c9 3 13 12 11 22l2 6Z"/><path d="M15 11h1M9 26h20"/></g>
+    <g id="b"><path d="M7 31v-3l8-5v-2c-9-5-3-11 4-18l3 4-5 7 7-5c5 5 3 9-1 12v2l8 5v3Z"/><path d="M14 21h10"/></g>
+    <g id="q"><path d="M7 31v-4l4-3-5-15 9 8 4-12 4 12 9-8-5 15 4 3v4Z"/><path d="M11 24h16"/><circle cx="6" cy="8" r="2"/><circle cx="32" cy="8" r="2"/><circle cx="19" cy="5" r="2"/></g>
+    <g id="k"><path d="M19 3v9M15 6h8M8 31v-4l3-3c-10-15 3-16 8-9 5-7 18-6 8 9l3 3v4Z"/><path d="M11 24h16M19 15v6"/></g>
+  </defs>
+  <rect width="1000" height="376" rx="24" fill="#082c23"/>
+  <g transform="translate(36 36)">
+    <rect width="304" height="304" rx="5" fill="url(#board)"/>
+    <g stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <use xlink:href="#r" x="0" y="0" class="black"/>
+      <use xlink:href="#b" x="76" y="0" class="black"/>
+      <use xlink:href="#q" x="114" y="0" class="black"/>
+      <use xlink:href="#k" x="152" y="0" class="black"/>
+      <use xlink:href="#b" x="190" y="0" class="black"/>
+      <use xlink:href="#n" x="228" y="0" class="black"/>
+      <use xlink:href="#r" x="266" y="0" class="black"/>
+      <use xlink:href="#p" x="0" y="38" class="black"/>
+      <use xlink:href="#p" x="38" y="38" class="black"/>
+      <use xlink:href="#p" x="76" y="38" class="black"/>
+      <use xlink:href="#p" x="114" y="38" class="black"/>
+      <use xlink:href="#p" x="190" y="38" class="black"/>
+      <use xlink:href="#p" x="228" y="38" class="black"/>
+      <use xlink:href="#p" x="266" y="38" class="black"/>
+      <use xlink:href="#n" x="76" y="76" class="black"/>
+      <use xlink:href="#p" x="152" y="114" class="black"/>
+      <use xlink:href="#p" x="152" y="152" class="white"/>
+      <use xlink:href="#n" x="190" y="190" class="white"/>
+      <use xlink:href="#p" x="0" y="228" class="white"/>
+      <use xlink:href="#p" x="38" y="228" class="white"/>
+      <use xlink:href="#p" x="76" y="228" class="white"/>
+      <use xlink:href="#p" x="114" y="228" class="white"/>
+      <use xlink:href="#p" x="190" y="228" class="white"/>
+      <use xlink:href="#p" x="228" y="228" class="white"/>
+      <use xlink:href="#p" x="266" y="228" class="white"/>
+      <use xlink:href="#r" x="0" y="266" class="white"/>
+      <use xlink:href="#n" x="38" y="266" class="white"/>
+      <use xlink:href="#b" x="76" y="266" class="white"/>
+      <use xlink:href="#q" x="114" y="266" class="white"/>
+      <use xlink:href="#k" x="152" y="266" class="white"/>
+      <use xlink:href="#b" x="190" y="266" class="white"/>
+      <use xlink:href="#r" x="266" y="266" class="white"/>
+    </g>
+    <g class="turn a"><path d="M209 285 L57 133" fill="none" stroke="#f6b12e" stroke-width="7" stroke-linecap="round" marker-end="url(#head)"/></g>
+    <g class="turn b"><path d="M209 285 L95 171" fill="none" stroke="#f6b12e" stroke-width="7" stroke-linecap="round" marker-end="url(#head)"/></g>
+    <g class="turn c"><path d="M133 247 L133 171" fill="none" stroke="#f6b12e" stroke-width="7" stroke-linecap="round" marker-end="url(#head)"/></g>
+  </g>
+  <g font-family="Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="388" y="59" fill="#a1cbb9" font-size="17" letter-spacing="3" font-weight="600">SHARED OPENING</text>
+    <text x="387" y="106" fill="#fff5db" font-size="36" font-weight="700">1.e4 e5  2.Nf3 Nc6</text>
+    <path d="M407 127V294Q407 312 425 312H463M407 166H463M407 239H463" fill="none" stroke="#659780" stroke-width="2.5"/>
+    <circle cx="407" cy="166" r="5" fill="#ffcf6f"/><circle cx="407" cy="239" r="5" fill="#ffcf6f"/>
+    <g transform="translate(463 137)">
+      <rect x="0" width="487" height="58" rx="12" fill="#153f34" stroke="#366354"/>
+      <rect class="turn a" x=".5" y=".5" width="486" height="57" rx="12" stroke="#ffcc63" stroke-width="2" fill="#314a31"/>
+      <text x="21" y="37" font-size="23" fill="#ffcf6f" font-weight="bold">3.Bb5</text>
+      <text x="105" y="37" font-size="21" fill="#eaf4e9" font-family="Consolas,monospace">a6 4.Ba4</text>
+      <text x="464" y="36" text-anchor="end" font-size="21" fill="#c5dbd0">Ruy Lopez</text>
+    </g>
+    <g transform="translate(463 210)">
+      <rect x="0" width="487" height="58" rx="12" fill="#153f34" stroke="#366354"/>
+      <rect class="turn b" x=".5" y=".5" width="486" height="57" rx="12" stroke="#ffcc63" stroke-width="2" fill="#314a31"/>
+      <text x="21" y="37" font-size="23" fill="#ffcf6f" font-weight="bold">3.Bc4</text>
+      <text x="105" y="37" font-size="21" fill="#eaf4e9" font-family="Consolas,monospace">Bc5 4.O-O</text>
+      <text x="464" y="36" text-anchor="end" font-size="21" fill="#c5dbd0">Italian Game</text>
+    </g>
+    <g transform="translate(463 283)">
+      <rect x="0" width="487" height="58" rx="12" fill="#153f34" stroke="#366354"/>
+      <rect class="turn c" x=".5" y=".5" width="486" height="57" rx="12" stroke="#ffcc63" stroke-width="2" fill="#314a31"/>
+      <text x="21" y="37" font-size="23" fill="#ffcf6f" font-weight="bold">3.d4</text>
+      <text x="105" y="37" font-size="21" fill="#eaf4e9" font-family="Consolas,monospace">exd4 4.Nxd4</text>
+      <text x="464" y="36" text-anchor="end" font-size="21" fill="#c5dbd0">Scotch Game</text>
+    </g>
+  </g>
+</svg>
